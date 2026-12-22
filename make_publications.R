@@ -130,8 +130,16 @@ parse_work <- function(w) {
 }
 
 df <- do.call(rbind, lapply(raw, parse_work))
-df <- df[!(df$type %in% skip_types) & !(df$doi %in% hide_dois) & !is.na(df$year), ]
 
+not_found <- setdiff(tolower(hide_dois), df$doi)
+if (length(not_found)) message("Hide list: not found in the OpenAlex data (check spelling): ",
+                               paste(not_found, collapse = ", "))
+hide_title_hit <- rep(FALSE, nrow(df))
+for (p in hide_titles) hide_title_hit <- hide_title_hit | grepl(p, df$title, ignore.case = TRUE)
+n_before <- nrow(df)
+df <- df[!(df$type %in% skip_types) & !(df$doi %in% tolower(hide_dois)) & !hide_title_hit & !is.na(df$year), ]
+message("Removed ", n_before - nrow(df), " records (hide list, titles and unwanted types)")
+                   
 # Remove duplicates (for example a preprint and the published paper with the same title)
 df <- df[order(-df$cited), ]
 df <- df[!duplicated(gsub("[^a-z0-9]", "", tolower(df$title))), ]
