@@ -31,7 +31,12 @@ hide_dois    <- c(
   "10.3109/00365529409090450",
   "10.1136/gut.40.3.431-b",
   "10.1111/j.1572-0241.1998.00628.x"
-)        # e.g. c("10.1234/abc") to hide a wrong match, lower case, without https://doi.org/
+)
+  
+# Optional: hide every paper whose title contains these words (not case sensitive)
+hide_titles  <- character(0)    # e.g. c("duodenal ulcer", "Helicobacter pylori")
+
+
 
 # High impact tab: your own selection, shown in exactly this order (first = top).
 # DOIs without https://doi.org/ ; upper or lower case both work. Edit, add, remove and reorder freely.
