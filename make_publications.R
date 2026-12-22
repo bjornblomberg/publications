@@ -7,11 +7,15 @@
 library(httr2)
 library(jsonlite)
 
-Sys.setenv(OPENALEX_API_KEY = "ZejsI7MrBxbGJalV1bBCLV")
 ## ---- Settings you may want to change -----------------------------------------------------------
 orcid        <- "0000-0001-5647-4297"
 my_surname   <- "Blomberg"          # this surname is shown in bold in author lists
 max_authors  <- 5                   # authors shown before "et al."
+
+# Look of the full page (publications.html). Change these to match bjornblomberg.org.
+site_url <- "https://www.bjornblomberg.org"       # the "Back" link goes here (could be your Publications page)
+accent   <- "#0b4f8a"                             # main colour: links, buttons, header line (hex code)
+font     <- "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"   # font stack
 out_dir      <- "docs"
 skip_types   <- c("peer-review", "paratext", "erratum", "dataset", "preprint")  # remove "preprint" to keep preprints
 hide_dois    <- character(0)        # e.g. c("10.1234/abc") to hide a wrong match, lower case, without https://doi.org/
@@ -136,10 +140,10 @@ fmt_authors <- function(a) {
   }
   fmt_all <- function(v) paste(vapply(v, fmt, character(1)), collapse = ", ")
   me <- which(grepl(my_surname, a, fixed = TRUE))[1]       # your position in the author list
-  
+
   if (n <= max_authors) return(fmt_all(a))                                   # short list: show everyone
   if (is.na(me) || me <= max_authors) return(paste0(fmt_all(a[1:max_authors]), " et al."))
-  
+
   # You are author number max_authors + 1 or later: show first authors, ..., you, and ... if more follow
   gap_before <- me > max_authors + 1
   paste0(
@@ -229,6 +233,9 @@ js <- "
 })();
 "
 
+css <- gsub("#0b4f8a", accent, css, fixed = TRUE)
+css <- gsub("system-ui,-apple-system,Segoe UI,Roboto,sans-serif", font, css, fixed = TRUE)
+
 body <- paste0(
   "<div class=\"pubs\"><style>", css, "</style>",
   "<p>", nrow(df), " publications. Source: OpenAlex (linked to ORCID <a href=\"https://orcid.org/", orcid, "\">", orcid, "</a>).</p>",
@@ -239,7 +246,41 @@ body <- paste0(
   "<script>", js, "</script></div>"
 )
 
-full <- paste0("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Publications</title></head><body style=\"margin:0\">", body, "</body></html>")
+page_css <- paste0(
+  "body{margin:0;font-family:", font, ";background:#fff;color:#222}",
+  ".wrap{max-width:900px;margin:0 auto;padding:0 1.2em}",
+  "header.site{border-bottom:3px solid ", accent, ";padding:1em 0 .8em;margin-bottom:1em}",
+  "header.site a{color:", accent, ";text-decoration:none;font-size:.9em}",
+  "header.site a:hover{text-decoration:underline}",
+  "header.site h1{margin:.5em 0 .1em;font-size:1.8em}",
+  "header.site p{margin:0;color:#555}",
+  "footer.site{border-top:1px solid #ddd;margin-top:2.5em;padding:1em 0 2.5em;font-size:.9em;color:#555}",
+  "footer.site a{color:", accent, "}"
+)
+
+page_header <- paste0(
+  "<header class=\"site\"><div class=\"wrap\">",
+  "<a href=\"", site_url, "\">&larr; Back to bjornblomberg.org</a>",
+  "<h1>Bj&oslash;rn Blomberg</h1>",
+  "<p>Publications &middot; Professor of infectious diseases, University of Bergen &middot; ",
+  "Consultant, Haukeland University Hospital</p></div></header>"
+)
+
+page_footer <- paste0(
+  "<footer class=\"site\"><div class=\"wrap\">",
+  "<a href=\"", site_url, "\">bjornblomberg.org</a> &middot; ",
+  "<a href=\"https://orcid.org/", orcid, "\">ORCID</a> &middot; ",
+  "<a href=\"https://scholar.google.com/citations?user=G5_0QbwAAAAJ&amp;hl=en\">Google Scholar</a> &middot; ",
+  "<a href=\"https://www.uib.no/finn-ansatte/bjorn.blomberg\">University of Bergen</a>",
+  "</div></footer>"
+)
+
+full <- paste0(
+  "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">",
+  "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Publications | Bj&oslash;rn Blomberg</title>",
+  "<style>", page_css, "</style></head><body>",
+  page_header, "<div class=\"wrap\">", body, "</div>", page_footer, "</body></html>"
+)
 
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 # Write as UTF-8 bytes, so that ø, æ and å survive on any computer (also Windows)
