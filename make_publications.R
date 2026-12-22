@@ -21,7 +21,16 @@ skip_types   <- c("peer-review", "paratext", "erratum", "dataset", "preprint")  
 
 # Hide list for articles that should not be in the list
 hide_dois    <- c(
-  "10.3109/00365528809093879"
+  "10.3109/00365528809093879",
+  "10.3109/00365528809091715",
+  "10.1055/s-2007-1008995",
+  "10.1055/s-2007-1010548",
+  "10.1111/j.1699-0463.1989.tb00755.x",
+  "10.1136/gut.34.5.599",
+  "10.1136/jcp.47.7.667",
+  "10.3109/00365529409090450",
+  "10.1136/gut.40.3.431-b",
+  "10.1111/j.1572-0241.1998.00628.x"
 )        # e.g. c("10.1234/abc") to hide a wrong match, lower case, without https://doi.org/
 
 # High impact tab: your own selection, shown in exactly this order (first = top).
