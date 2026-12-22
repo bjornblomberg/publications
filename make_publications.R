@@ -36,8 +36,8 @@ hide_dois    <- c(
 # High impact tab: your own selection, shown in exactly this order (first = top).
 # DOIs without https://doi.org/ ; upper or lower case both work. Edit, add, remove and reorder freely.
 high_impact_dois <- c(
-  "10.1016/S1473-3099(26)00244-6",   # Lancet Infect Dis 2026, PANORAMIC Norway (nirmatrelvir to prevent long COVID)
   "10.1038/s41591-021-01433-3",      # Nature Medicine 2021, long COVID in home-isolated patients
+  "10.1016/S1473-3099(26)00244-6",   # Lancet Infect Dis 2026, PANORAMIC Norway (nirmatrelvir to prevent long COVID)
   "10.1016/S2214-109X(25)00064-6",   # Lancet Glob Health 2025, ProRIDE
   "10.1016/S2214-109X(24)00255-9",   # Lancet Glob Health 2024, Ebola post-exposure prophylaxis
   "10.1016/j.xcrm.2022.100552",      # Cell Rep Med 2022, long COVID review
