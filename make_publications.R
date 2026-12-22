@@ -18,7 +18,7 @@ accent   <- "#0b4f8a"                             # main colour: links, buttons,
 font     <- "system-ui,-apple-system,'Segoe UI',Roboto,sans-serif"   # font stack
 out_dir      <- "docs"
 skip_types   <- c("peer-review", "paratext", "erratum", "dataset", "preprint")  # remove "preprint" to keep preprints
-hide_dois    <- character(0)        # e.g. c("10.1234/abc") to hide a wrong match, lower case, without https://doi.org/
+hide_dois    <- character(c("10.3109/00365528809093879"))        # e.g. c("10.1234/abc") to hide a wrong match, lower case, without https://doi.org/
 
 # High impact tab: your own selection, shown in exactly this order (first = top).
 # DOIs without https://doi.org/ ; upper or lower case both work. Edit, add, remove and reorder freely.
